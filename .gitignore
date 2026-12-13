@@ -1,0 +1,13 @@
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc
+.DS_Store
+build/
+
+# Your private notes: facts, preferences, saved job postings and tailoring
+# notes. Never committed. Created by `make setup` from notes.example/.
+notes/

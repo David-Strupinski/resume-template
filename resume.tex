@@ -1,0 +1,73 @@
+%-------------------------
+% Resume in LaTeX
+% Layout based on Audric Serador's resume template, inspired by
+% https://github.com/sb2nov/resume
+% License: MIT
+%
+% Template-owned: this file holds only the page layout. Your content lives in
+% src/ (start with src/sections.tex), your variants in variants/ and
+% toggles.tex. See docs/GUIDE.md.
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{fontawesome5}
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{etoolbox}
+\input{glyphtounicode}
+
+% Font: Lato. It has no small caps, so avoid \scshape.
+\usepackage[default]{lato}
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\raggedright\large
+}{}{0em}{}[\color{black}\titlerule\vspace{-5pt}]
+
+% Ensure that the generated PDF is machine readable/ATS parsable
+\pdfgentounicode=1
+
+% Variants: declare every toggle (all off), then let an optional variant
+% file turn some on. The Makefile defines \variant when building one, e.g.
+% \def\variant{backend} reads variants/backend.tex.
+\input{toggles}
+\ifdefined\variant
+  \input{variants/\variant}
+\fi
+
+\begin{document}
+\input{custom-commands}
+
+% Your sections, in order.
+\input{src/sections}
+
+\end{document}

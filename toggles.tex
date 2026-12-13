@@ -1,0 +1,14 @@
+%-------------------------
+% Variant toggles
+% Each toggle switches alternate bullets or sections on for one job-tailored
+% variant. All are off by default, so the default resume is unchanged.
+% Wrap alternates in src/*.tex with:
+%   \iftoggle{backend}{<variant text>}{<default text>}
+% Combine toggles with:
+%   \ifboolexpr{togl {backend} or togl {data}}{<text>}{<other text>}
+% A variant turns its toggles on in variants/<name>.tex.
+% `make new-variant NAME=<name>` adds a line here for you.
+%-------------------------
+\newtoggle{backend}  % Backend
+\newtoggle{frontend} % Frontend
+\newtoggle{data}     % Data engineering

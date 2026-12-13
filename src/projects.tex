@@ -1,0 +1,21 @@
+%-----------PROJECTS-----------%
+\section{Projects}
+\resumeSubHeadingListStart
+
+    \resumeProjectHeading
+    {\textbf{Example Project} $|$ \emph{Go, PostgreSQL, Docker}}{}
+    \resumeItemListStart
+        \resumeItem{Built a self-hosted link shortener with rate limiting and click analytics.}
+        \resumeItem{Packaged it as a Docker image with a one-command local setup.}
+    \resumeItemListEnd
+
+    % Show a project only in some variants:
+    \iftoggle{frontend}{%
+    \resumeProjectHeading
+    {\textbf{Example UI Project} $|$ \emph{React, TypeScript, Vite}}{}
+    \resumeItemListStart
+        \resumeItem{Built a keyboard-first habit tracker with offline support.}
+    \resumeItemListEnd
+    }{}
+
+\resumeSubHeadingListEnd

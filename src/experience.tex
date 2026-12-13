@@ -1,0 +1,44 @@
+%-----------EXPERIENCE-----------%
+% Each job has default bullets plus alternates for some variants.
+% Nest \iftoggle for more variants: \iftoggle{a}{...}{\iftoggle{b}{...}{default}}
+\section{Experience}
+\resumeSubHeadingListStart
+
+    \resumeSubheading
+    {Acme Corp}{City, ST}
+    {Software Engineer}{Jun 2023 -- Present}
+    \resumeItemListStart
+        \iftoggle{backend}{%
+        \resumeItem{Designed a REST and GraphQL API layer in Go serving \textbf{2M requests/day} at p99 latency under 120 ms.}
+        \resumeItem{Cut PostgreSQL query time \textbf{60\%} by adding indexes and rewriting the five slowest report queries.}
+        \resumeItem{Split a billing monolith into three services with a shared Kafka event bus, removing nightly batch jobs.}
+        \resumeItem{Added integration tests against real databases in CI, cutting production incidents from regressions by half.}
+        }{%
+        \iftoggle{frontend}{%
+        \resumeItem{Rebuilt the customer dashboard in React and TypeScript, cutting page load time \textbf{45\%}.}
+        \resumeItem{Started a shared component library used by \textbf{4 product teams}, with Storybook docs and visual tests.}
+        \resumeItem{Fixed 80+ accessibility issues to reach WCAG 2.1 AA across the signup and checkout flows.}
+        \resumeItem{Added end-to-end tests with Playwright that run on every pull request.}
+        }{%
+        \iftoggle{data}{%
+        \resumeItem{Built Airflow pipelines that load \textbf{50 GB/day} of product events into the warehouse with dbt models.}
+        \resumeItem{Replaced hand-run SQL reports with scheduled dashboards used by sales, support and finance.}
+        \resumeItem{Added data quality checks that catch schema drift before it reaches reporting tables.}
+        \resumeItem{Cut warehouse spend \textbf{30\%} by partitioning the largest tables and pruning unused models.}
+        }{%
+        \resumeItem{Shipped features across a React frontend and Go backend for a product with \textbf{10k daily users}.}
+        \resumeItem{Designed a REST API layer serving \textbf{2M requests/day} at p99 latency under 120 ms.}
+        \resumeItem{Rebuilt the customer dashboard in React and TypeScript, cutting page load time \textbf{45\%}.}
+        \resumeItem{Built Airflow pipelines that load product events into the warehouse for reporting.}
+        }}}%
+    \resumeItemListEnd
+
+    \resumeSubheading
+    {Example Startup}{Remote}
+    {Software Engineering Intern}{Jun 2022 -- Sep 2022}
+    \resumeItemListStart
+        \resumeItem{Built an internal admin tool in Python and Django that replaced a shared spreadsheet for 30 staff.}
+        \resumeItem{Wrote unit tests that raised coverage of the payments module from 40\% to 85\%.}
+    \resumeItemListEnd
+
+\resumeSubHeadingListEnd

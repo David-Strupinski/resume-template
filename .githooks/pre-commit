@@ -1,0 +1,53 @@
+#!/bin/sh
+# Rebuild output/resume.pdf and output/resume.png, plus output/<name>.pdf and .png for
+# every variant in variants/, when a commit changes the LaTeX sources, and add the
+# fresh outputs and README.md gallery to the same commit. Outputs of deleted
+# variants are removed.
+# Install once per clone with: make setup (or make hooks)
+
+set -e
+
+# notes/ holds private facts and job notes; it must never be committed.
+if git diff --cached --name-only | grep -q '^notes/'; then
+    echo "pre-commit: notes/ is private and gitignored; unstage it with: git rm -r --cached notes" >&2
+    exit 1
+fi
+
+sources='\.tex$|^Makefile$|^scripts/'
+
+# Nothing to do unless the commit touches the sources.
+git diff --cached --name-only --diff-filter=ACMRD | grep -Eq "$sources" || exit 0
+
+# The build reads the working tree, so it must match what is being committed.
+# README.md is checked too, since the build rewrites its gallery and stages it.
+if git diff --name-only | grep -Eq "$sources|^README\.md$"; then
+    echo "pre-commit: .tex files, the Makefile, README.md or scripts/ have unstaged changes." >&2
+    echo "The built PDF would not match the commit. Stage or stash them first." >&2
+    exit 1
+fi
+
+# Every variant file is built, so an untracked one would add outputs for a variant
+# that is not in the commit.
+untracked=$(git ls-files --others --exclude-standard variants/)
+if [ -n "$untracked" ]; then
+    echo "pre-commit: untracked variant files: $untracked" >&2
+    echo "Add or remove them first." >&2
+    exit 1
+fi
+
+echo "pre-commit: rebuilding the resume and every variant..."
+if ! log=$(make -B 2>&1); then
+    printf '%s\n' "$log" | tail -n 30 >&2
+    echo "pre-commit: LaTeX build failed; commit aborted." >&2
+    exit 1
+fi
+
+# Drop outputs whose variant file no longer exists.
+for f in output/*.pdf output/*.png; do
+    [ -e "$f" ] || continue
+    name=$(basename "$f"); name=${name%.*}
+    [ "$name" = resume ] || [ -e "variants/$name.tex" ] || rm "$f"
+done
+
+git add -A output
+git add README.md
