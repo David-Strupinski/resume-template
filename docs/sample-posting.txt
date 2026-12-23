@@ -1,0 +1,14 @@
+Software Engineer, Backend (made-up sample posting for trying the classifier)
+
+We're hiring a backend engineer to build the APIs behind our payments product.
+
+What you'll do
+- Design and build REST APIs and gRPC services in Golang.
+- Own PostgreSQL schemas and queries for high-traffic services.
+- Move batch jobs onto an event-driven architecture with Kafka.
+- Keep our microservices fast: low latency and scalability matter here.
+
+What we're looking for
+- 2+ years building backend systems, ideally distributed systems.
+- Experience with Redis, Docker and a major cloud provider.
+- Nice to have: some React or TypeScript on the frontend.

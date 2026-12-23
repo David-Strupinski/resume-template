@@ -30,7 +30,7 @@ sources. It comes with:
 5. Commit. Every variant is rebuilt and checked against the one-page limit.
 
 Paste a job posting into `make classify`, or into an AI coding agent, to find
-the best-fit variant. Full details: [docs/GUIDE.md](docs/GUIDE.md). Then
+the best-fit variant. Try it with `make classify JOB=docs/sample-posting.txt`. Full details: [docs/GUIDE.md](docs/GUIDE.md). Then
 delete everything from here up to the end marker below.
 
 The example resume and variants below show the format.

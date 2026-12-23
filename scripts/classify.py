@@ -19,6 +19,10 @@ Usage:
     pbpaste | scripts/classify.py
     scripts/classify.py --save acme-backend posting.txt   # also file it in notes/jobs/
 
+The default resume (output/resume.pdf) competes too when src/sections.tex has
+its own "% Keywords:" line; otherwise it's the pick only when nothing matches.
+Each result shows its score and its share of the top score.
+
 Only the Python standard library is used.
 """
 
@@ -45,23 +49,33 @@ def header_fields(path, key):
     return values
 
 
+def parse_keywords(path):
+    keywords = []
+    for line in header_fields(path, "Keywords"):
+        for kw in line.split(","):
+            kw = kw.strip().lower()
+            if not kw:
+                continue
+            weight = 1
+            if "*" in kw:
+                kw, _, w = kw.rpartition("*")
+                weight = int(w)
+            keywords.append((kw.strip(), weight))
+    return keywords
+
+
 def load_variants():
     variants = []
+    # The default resume competes too when src/sections.tex lists keywords.
+    sections = os.path.join(ROOT, "src", "sections.tex")
+    if os.path.exists(sections) and header_fields(sections, "Keywords"):
+        label = (header_fields(sections, "Variant") or ["Default resume"])[0]
+        variants.append({"name": "resume", "label": label,
+                         "keywords": parse_keywords(sections)})
     for path in sorted(glob.glob(os.path.join(ROOT, "variants", "*.tex"))):
         name = os.path.splitext(os.path.basename(path))[0]
         label = (header_fields(path, "Variant") or [name])[0]
-        keywords = []
-        for line in header_fields(path, "Keywords"):
-            for kw in line.split(","):
-                kw = kw.strip().lower()
-                if not kw:
-                    continue
-                weight = 1
-                if "*" in kw:
-                    kw, _, w = kw.rpartition("*")
-                    weight = int(w)
-                keywords.append((kw.strip(), weight))
-        variants.append({"name": name, "label": label, "keywords": keywords})
+        variants.append({"name": name, "label": label, "keywords": parse_keywords(path)})
     return variants
 
 
@@ -114,11 +128,13 @@ def main():
     ranked = sorted(((*score(v, text), v) for v in variants),
                     key=lambda r: (-r[0], r[2]["name"]))
 
-    lines = []
+    top = ranked[0][0]
+    lines = [f"{'score':>5} {'share':>5}  variant"]
     for total, hits, v in ranked:
-        lines.append(f"{total:4d}  {v['name']:<14} {v['label']}")
+        share = round(100 * total / top) if top else 0
+        lines.append(f"{total:5d} {share:4d}%  {v['name']:<14} {v['label']}")
         if hits:
-            lines.append(f"      matched: {', '.join(hits)}")
+            lines.append(f"{'':13}matched: {', '.join(hits)}")
     best_total, _, best = ranked[0]
     if best_total == 0:
         verdict = "No variant matched; use the default resume (output/resume.pdf)."

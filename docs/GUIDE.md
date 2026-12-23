@@ -89,7 +89,7 @@ make remove-variant NAME=x    delete a variant (and its toggle once unused)
 make classify JOB=posting.txt rank the variants for a posting
 pbpaste | make classify       same, from the clipboard (macOS)
 scripts/classify.py --save acme-backend posting.txt   also file it in notes/jobs/
-make watch                    rebuild the default PDF on every save
+make watch [VARIANT=x]        rebuild build/resume.pdf (or build/x.pdf) on every save
 make clean                    remove build/
 ```
 
@@ -144,6 +144,13 @@ everyday words ("go", "rest", "data", "ui", "api") match almost every posting,
 so use phrases instead: "golang", "rest api", "data engineering", "user
 interface". A space and a hyphen match each other ("front end" finds
 "front-end"), and a trailing "s" is allowed ("rest api" finds "REST APIs").
+
+Each line shows the score and its share of the top score. The default resume
+is the pick only when nothing matches, unless you give `src/sections.tex` its
+own `% Keywords:` line; then it competes like a variant.
+
+Try it on the made-up posting that ships with the template:
+`make classify JOB=docs/sample-posting.txt`.
 
 With `--save <slug>` it also writes `notes/jobs/<slug>/posting.md` and starts
 `notes/jobs/<slug>/notes.md` from `notes.example/jobs/_example/notes.md`.

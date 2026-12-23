@@ -7,7 +7,8 @@
 #   make readme    regenerate the variant gallery in README.md
 #   make pdf       build only the default PDF
 #   make png       build the default PNG (rebuilds the PDF if needed)
-#   make watch     rebuild the default PDF on every save
+#   make watch     rebuild the default PDF on every save (build/resume.pdf);
+#                  make watch VARIANT=<name> watches one variant instead
 #   make clean     remove intermediate build files
 #   make setup     enable the pre-commit hook and merge rules, and create notes/
 #                  (once per clone)
@@ -23,6 +24,14 @@ OUT      := output
 SRC      := resume.tex custom-commands.tex toggles.tex $(wildcard src/*.tex)
 VARIANTS := $(basename $(notdir $(wildcard variants/*.tex)))
 JOBS     := resume $(VARIANTS)
+
+# A variant can't share a name with a make target: `make <name>` would be ambiguous.
+RESERVED := resume all variants readme pdf png watch clean hooks notes setup \
+            new-variant remove-variant classify
+CLASH    := $(filter $(RESERVED),$(VARIANTS))
+ifneq ($(CLASH),)
+$(error variants/$(firstword $(CLASH)).tex is named after a make target; rename it)
+endif
 
 .PHONY: all resume variants $(VARIANTS) readme pdf png watch clean hooks notes setup \
         new-variant remove-variant classify
@@ -64,7 +73,8 @@ readme:
 	scripts/readme-variants.sh README.md
 
 watch:
-	latexmk -pdf -pvc -interaction=nonstopmode -outdir=$(BUILD) resume.tex
+	latexmk -pdf -pvc -interaction=nonstopmode -outdir=$(BUILD) \
+	   $(if $(VARIANT),-jobname=$(VARIANT) -usepretex='\def\variant{$(VARIANT)}') resume.tex
 
 clean:
 	rm -rf $(BUILD)
@@ -80,7 +90,8 @@ hooks:
 # Your private, gitignored notes: facts, preferences and per-job notes.
 notes:
 	@if [ -d notes ]; then echo "notes/ already exists; leaving it alone."; \
-	 else cp -R notes.example notes && echo "Created notes/ from notes.example/."; fi
+	 else cp -R notes.example notes && rm -rf notes/jobs/_example && \
+	      echo "Created notes/ from notes.example/."; fi
 
 new-variant:
 	@test -n "$(NAME)" || { echo "usage: make new-variant NAME=<name> [LABEL='Label']" >&2; exit 1; }
