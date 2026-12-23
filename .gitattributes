@@ -1,7 +1,8 @@
 # Files you own in your fork. When you merge updates from the template, the
 # "ours" driver (set up by `make setup`) keeps your version of any of these
 # that both sides changed. Everything else (Makefile, scripts/, .githooks/,
-# resume.tex, custom-commands.tex, docs/, AGENTS.md) belongs to the template.
+# resume.tex, custom-commands.tex, docs/, AGENTS.md, CHANGELOG.md) belongs to
+# the template.
 README.md        merge=ours
 toggles.tex      merge=ours
 src/**           merge=ours
