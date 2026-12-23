@@ -4,11 +4,14 @@
 Each variant lists the words that suggest it in its header:
 
     % Variant: Backend
-    % Keywords: go, golang, api, postgresql, distributed systems
+    % Keywords: golang, rest api, postgresql, distributed systems
 
 A variant scores one point for each time a keyword appears in the posting,
 counting at most 3 per keyword so one repeated word can't win on its own.
-Keywords match whole words, case ignored; multi-word keywords match as phrases.
+Keywords match whole words, case ignored; multi-word keywords match as phrases,
+with a space or a hyphen between the words. Avoid short words that are common
+in plain English ("go", "rest", "data", "ui"): they match nearly every posting.
+Prefer phrases ("golang", "rest api", "data engineering", "user interface").
 Add a weight with "keyword*N", e.g. "golang*3".
 
 Usage:
@@ -64,7 +67,10 @@ def load_variants():
 
 def count(keyword, text):
     # Whole-word match that also works for keywords like "c++" or "next.js".
-    pattern = r"(?<![\w+#.])" + re.escape(keyword).replace(r"\ ", r"[\s-]+") + r"(?![\w+#])"
+    # Spaces and hyphens are interchangeable ("front end" matches "front-end"),
+    # and a trailing "s" is allowed ("rest api" matches "REST APIs").
+    words = re.split(r"[\s-]+", keyword)
+    pattern = r"(?<![\w+#.])" + r"[\s-]+".join(map(re.escape, words)) + r"s?(?![\w+#])"
     return len(re.findall(pattern, text))
 
 

@@ -1,0 +1,69 @@
+# Build the resume and every variant, and fail if any runs past one page.
+# On main, commit fresh outputs when a commit changed the sources without
+# rebuilding them (an edit on github.com, or a clone without the hook).
+name: Build resume
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 50
+
+      - name: Install LaTeX and Ghostscript
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            latexmk texlive-latex-recommended texlive-latex-extra \
+            texlive-fonts-recommended texlive-fonts-extra ghostscript
+
+      - name: Build every variant
+        run: make -B
+
+      - name: Upload PDFs
+        uses: actions/upload-artifact@v5
+        with:
+          name: resume-pdfs
+          path: output/*.pdf
+
+      # Commit only when the outputs are older than the sources, so commits
+      # the pre-commit hook already built don't get a second, byte-different
+      # copy from this machine's TeX version.
+      - name: Commit outputs if stale
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        run: |
+          sources='*.tex src variants Makefile scripts'
+          src=$(git log -1 --format=%ct -- $sources)
+          out=$(git log -1 --format=%ct -- output)
+          if [ -z "$src" ] || { [ -n "$out" ] && [ "$out" -ge "$src" ]; }; then
+            echo "Outputs are up to date with the sources."
+            exit 0
+          fi
+          # Drop outputs of deleted variants, as the pre-commit hook does.
+          for f in output/*.pdf output/*.png; do
+            name=$(basename "$f"); name=${name%.*}
+            [ "$name" = resume ] || [ -e "variants/$name.tex" ] || rm "$f"
+          done
+          git add -A output README.md
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Rebuild resume outputs"
+          git push

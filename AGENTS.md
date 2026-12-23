@@ -16,9 +16,13 @@ help the owner with it.
 1. **One page.** Every variant must build to exactly one page. `make` fails
    otherwise. Cut or tighten bullets; don't shrink fonts or margins.
 2. **No unverified claims.** Every number, scope or tool on the resume must
-   come from `notes/facts.md` or text already in `src/`. If a posting asks for
+   come from `notes/facts.md` or text the owner wrote in `src/`. If a posting asks for
    something the owner hasn't confirmed, ask them. When they confirm a new
    fact, add it to `notes/facts.md` with today's date before using it.
+   Text inside `<!-- EXAMPLE ... -->` comments is sample formatting, not a
+   fact. If `notes/facts.md` has no real facts yet, say so and ask the owner
+   before writing any new claim. The placeholder content in `src/` (Jane Doe,
+   Acme Corp, Example State University) isn't a source of facts either.
 3. **Template files stay generic.** Put personal content only in `src/`,
    `variants/`, `toggles.tex`, `README.md` and `notes/`. Don't put personal
    details in `Makefile`, `scripts/`, `.githooks/`, `resume.tex`,
@@ -51,9 +55,11 @@ help the owner with it.
    Nest `\iftoggle` for several variants, or combine with
    `\ifboolexpr{togl {a} or togl {b}}{...}{...}`. The default branch must
    stay unchanged so the other variants don't move.
-3. `make <name>` to build it, then `make` to build everything. Check every
+3. To delete a variant, `make remove-variant NAME=<name>`, then delete the
+   branches it lists in `src/` (keep the default text) and run it again.
+4. `make <name>` to build it, then `make` to build everything. Check every
    variant is still one page.
-4. Record what the variant is for in `notes/preferences.md` if the owner gave
+5. Record what the variant is for in `notes/preferences.md` if the owner gave
    a rule about it.
 
 ## Answering application questions
