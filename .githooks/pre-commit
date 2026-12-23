@@ -1,7 +1,8 @@
 #!/bin/sh
-# Rebuild output/resume.pdf and output/resume.png, plus output/<name>.pdf and .png for
-# every variant in variants/, when a commit changes the LaTeX sources, and add the
-# fresh outputs and README.md gallery to the same commit. Outputs of deleted
+# Rebuild output/resume.pdf and output/resume.png, plus output/<name>.pdf and
+# .png for every variant in variants/, when a commit changes the LaTeX sources.
+# Add the fresh outputs and the README.md gallery (only the gallery, so other
+# unstaged README edits stay unstaged) to the same commit. Outputs of deleted
 # variants are removed.
 # Install once per clone with: make setup (or make hooks)
 
@@ -19,9 +20,9 @@ sources='\.tex$|^Makefile$|^scripts/'
 git diff --cached --name-only --diff-filter=ACMRD | grep -Eq "$sources" || exit 0
 
 # The build reads the working tree, so it must match what is being committed.
-# README.md is checked too, since the build rewrites its gallery and stages it.
-if git diff --name-only | grep -Eq "$sources|^README\.md$"; then
-    echo "pre-commit: .tex files, the Makefile, README.md or scripts/ have unstaged changes." >&2
+# Unstaged README.md edits are fine: only its gallery block is staged below.
+if git diff --name-only | grep -Eq "$sources"; then
+    echo "pre-commit: .tex files, the Makefile or scripts/ have unstaged changes." >&2
     echo "The built PDF would not match the commit. Stage or stash them first." >&2
     exit 1
 fi
@@ -50,4 +51,15 @@ for f in output/*.pdf output/*.png; do
 done
 
 git add -A output
-git add README.md
+
+# Stage the new gallery without staging any other unstaged README.md edits:
+# regenerate the gallery in the staged copy and write that copy to the index.
+# (make already updated the gallery in the working tree.)
+if git cat-file -e :README.md 2>/dev/null; then
+    staged=$(mktemp)
+    git show :README.md > "$staged"
+    scripts/readme-variants.sh "$staged"
+    blob=$(git hash-object -w "$staged")
+    git update-index --cacheinfo "100644,$blob,README.md"
+    rm -f "$staged"
+fi

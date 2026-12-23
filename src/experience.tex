@@ -1,6 +1,16 @@
 %-----------EXPERIENCE-----------%
 % Each job has default bullets plus alternates for some variants.
-% Nest \iftoggle for more variants: \iftoggle{a}{...}{\iftoggle{b}{...}{default}}
+%
+% The pattern, for one variant:
+%   \iftoggle{backend}{%
+%     \resumeItem{Bullets shown only in the backend variant}
+%   }{%
+%     \resumeItem{Bullets shown in the default resume and every other variant}
+%   }%
+%
+% For more variants, nest them; the last branch is always the default:
+%   \iftoggle{a}{...}{\iftoggle{b}{...}{default}}
+% No variants yet? Delete the \iftoggle lines and keep only the default bullets.
 \section{Experience}
 \resumeSubHeadingListStart
 
