@@ -12,6 +12,7 @@
 #   make setup     enable the pre-commit hook and merge rules, and create notes/
 #                  (once per clone)
 #   make new-variant NAME=<name>   start a new variant (toggle plus variant file)
+#   make remove-variant NAME=<name>  delete a variant (and its toggle once unused)
 #   make classify JOB=<file>       rank the variants for a job posting
 #                                  (or pipe the posting in: make classify < post.txt)
 # Every build fails unless its PDF is exactly one page.
@@ -24,7 +25,7 @@ VARIANTS := $(basename $(notdir $(wildcard variants/*.tex)))
 JOBS     := resume $(VARIANTS)
 
 .PHONY: all resume variants $(VARIANTS) readme pdf png watch clean hooks notes setup \
-        new-variant classify
+        new-variant remove-variant classify
 
 all: resume variants readme
 
@@ -85,5 +86,9 @@ new-variant:
 	@test -n "$(NAME)" || { echo "usage: make new-variant NAME=<name> [LABEL='Label']" >&2; exit 1; }
 	scripts/new-variant.sh "$(NAME)" "$(LABEL)"
 
+remove-variant:
+	@test -n "$(NAME)" || { echo "usage: make remove-variant NAME=<name>" >&2; exit 1; }
+	@scripts/remove-variant.sh "$(NAME)"
+
 classify:
-	scripts/classify.py $(JOB)
+	@scripts/classify.py $(JOB)

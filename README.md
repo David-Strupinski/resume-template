@@ -1,3 +1,39 @@
+<!-- template:start (delete this section after you fork) -->
+# Resume template
+
+A one-page LaTeX resume that builds job-tailored variants from one set of
+sources. It comes with:
+
+- **Variants without copies.** Default and alternate bullets live side by
+  side; `make` builds every variant to PDF and PNG and fails if any runs past
+  one page.
+- **A pre-commit hook** that rebuilds everything and adds the outputs and this
+  gallery to each commit. No LaTeX? A GitHub Actions workflow builds it for you.
+- **A job posting classifier.** `make classify JOB=posting.txt` names the
+  best-fit variant from keywords in each variant's header.
+- **Private notes.** A gitignored `notes/` folder for verified facts,
+  preferences and per-job tailoring notes, plus `AGENTS.md` so Claude Code,
+  Codex and other agents follow the same rules.
+
+## Quick start
+
+1. Click **Use this template** (or fork), then clone your copy.
+2. Run `make setup`. It turns on the hook and merge rules and creates `notes/`.
+   No local LaTeX? Run `make notes` instead and let GitHub build the PDFs
+   (see [Building without LaTeX](docs/GUIDE.md#building-without-latex)).
+3. Replace the placeholders in `src/` (start with `src/heading.tex`) and
+   remove the example variants you don't want: `make remove-variant NAME=data`.
+4. Write what you've done in `notes/facts.md` and your rules in
+   `notes/preferences.md`. Both stay private.
+5. Commit. Every variant is rebuilt and checked against the one-page limit.
+
+Paste a job posting into `make classify`, or into an AI coding agent, to find
+the best-fit variant. Full details: [docs/GUIDE.md](docs/GUIDE.md). Then
+delete everything from here up to the end marker below.
+
+The example resume and variants below show the format.
+<!-- template:end -->
+
 # Resume
 
 [![Resume](output/resume.png)](output/resume.pdf)
@@ -37,25 +73,3 @@ its PDF.
 </table>
 
 <!-- variants:end -->
-
----
-
-Built from [resume-template](docs/GUIDE.md): a one-page LaTeX resume with
-job-tailored variants, a pre-commit hook that rebuilds every PDF and preview,
-a job posting classifier, and private gitignored notes.
-
-## Make it yours
-
-1. Click **Use this template** (or fork), clone, and run `make setup`.
-2. Replace the placeholder content in `src/` and the example variants in
-   `variants/` and `toggles.tex`. Delete a variant by deleting its file and
-   its `\newtoggle` line.
-3. Write what you've done in `notes/facts.md` and your rules in
-   `notes/preferences.md` (private, never committed).
-4. Commit. The hook builds everything and fails if any version runs past one
-   page.
-5. Rewrite this README however you like; keep the two `variants` markers if
-   you want the gallery.
-
-Paste a job posting into `make classify`, or into an AI coding agent such as
-Claude Code or Codex, which follows `AGENTS.md`, to find the best-fit variant. Full details: [docs/GUIDE.md](docs/GUIDE.md).

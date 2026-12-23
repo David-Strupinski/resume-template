@@ -2,11 +2,49 @@
 
 ## Requirements
 
-- A TeX distribution with `latexmk` and the `lato` and `fontawesome5` packages:
-  MacTeX on macOS, or on Debian/Ubuntu
-  `apt-get install latexmk texlive-latex-extra texlive-fonts-extra ghostscript`.
-- Ghostscript (`gs`) for the PNG previews. MacTeX includes it.
+- A TeX distribution with `latexmk` and the packages listed below.
+- Ghostscript (`gs`) for the PNG previews.
 - Python 3 for the job classifier (standard library only).
+
+Or install nothing and let GitHub build it: see
+[Building without LaTeX](#building-without-latex).
+
+**macOS, small install (BasicTeX, about a 100 MB download):** install
+[BasicTeX](https://www.tug.org/mactex/morepackages.html) and Ghostscript
+(`brew install --cask basictex && brew install ghostscript`), open a new
+terminal, then add the packages this template uses:
+
+```
+sudo tlmgr update --self
+sudo tlmgr install latexmk lato fontaxes fontawesome5 titlesec enumitem \
+  marvosym fancyhdr etoolbox preprint xkeyval babel-english
+```
+
+If a build stops with `File 'something.sty' not found`, run
+`sudo tlmgr install something` and build again.
+
+**macOS, everything (MacTeX, about a 5 GB download):** install [MacTeX](https://www.tug.org/mactex/),
+which includes all of the above and Ghostscript.
+
+**Debian or Ubuntu:**
+`sudo apt-get install latexmk texlive-latex-extra texlive-fonts-extra ghostscript`.
+
+## Building without LaTeX
+
+`.github/workflows/build.yml` builds the resume and every variant on GitHub.
+
+- On a pull request it builds everything, fails if any variant runs past one
+  page, and attaches the PDFs to the run as an artifact.
+- On a push to `main` it does the same, then commits fresh PDFs, PNGs and the
+  README gallery back to `main` when the commit changed the sources without
+  them (for example, an edit made on github.com, or a commit from a machine
+  without the hook). Commits that the pre-commit hook already built are left
+  alone.
+
+To work this way, run `make notes` instead of `make setup` (which turns on the
+hook, and the hook needs LaTeX), or edit files on github.com directly. Merge
+rules for template updates still need `git config merge.ours.driver true` once
+per clone.
 
 ## Layout
 
@@ -30,6 +68,7 @@ make                          build the resume, every variant, and the README ga
 make <variant>                build one variant
 make setup                    once per clone: pre-commit hook, merge rules, notes/
 make new-variant NAME=x LABEL='X'   start a variant
+make remove-variant NAME=x    delete a variant (and its toggle once unused)
 make classify JOB=posting.txt rank the variants for a posting
 pbpaste | make classify       same, from the clipboard (macOS)
 scripts/classify.py --save acme-backend posting.txt   also file it in notes/jobs/
@@ -57,6 +96,12 @@ Several variants: nest them (`\iftoggle{a}{..}{\iftoggle{b}{..}{default}}`), or
 share text with `\ifboolexpr{togl {a} or togl {b}}{..}{..}`. Hide a section
 in `src/sections.tex` with `\iftoggle{frontend}{}{\input{src/projects}}`.
 
+Start one with `make new-variant NAME=x LABEL='X'`. Delete one with
+`make remove-variant NAME=x`: it removes the variant file and outputs, lists
+any `src/` files that still use its toggle, and drops the toggle from
+`toggles.tex` once nothing uses it (run it again after you delete those
+branches, keeping the default text).
+
 Each variant file starts with a header:
 
 ```latex
@@ -76,6 +121,12 @@ a posting (whole words, case ignored, at most 3 hits per keyword), then names
 the best fit, or says it's a close call, or falls back to the default resume.
 Weight a keyword with `keyword*N`. Tune the keywords when it picks wrong:
 that's the whole model.
+
+Pick keywords that only show up in postings for that kind of role. Short
+everyday words ("go", "rest", "data", "ui", "api") match almost every posting,
+so use phrases instead: "golang", "rest api", "data engineering", "user
+interface". A space and a hyphen match each other ("front end" finds
+"front-end"), and a trailing "s" is allowed ("rest api" finds "REST APIs").
 
 With `--save <slug>` it also writes `notes/jobs/<slug>/posting.md` and starts
 `notes/jobs/<slug>/notes.md` from `notes.example/jobs/_example/notes.md`.
@@ -119,6 +170,22 @@ Where both you and the template changed one of your files, your version is
 kept. Template-owned files (Makefile, scripts, hook, layout, docs) update.
 If a template update needs a change in your content (a new macro, say), its
 commit message says so.
+
+If you deleted an example variant and a template update changes that file,
+git stops with `CONFLICT (modify/delete)`. Keep it deleted and finish the
+merge:
+
+```
+git rm variants/<name>.tex
+git commit --no-edit
+```
+
+The same applies to any example file you deleted from `src/`.
+
+**Template maintainers:** after the first release, don't add or change
+example files in `src/` or `variants/`, or `toggles.tex`. Forks have already
+replaced them, so a change there can only cause conflicts, and a new example
+variant would appear in every fork's build. Put new examples in `docs/`.
 
 ### Moving an existing LaTeX resume onto the template
 
