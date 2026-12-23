@@ -76,7 +76,7 @@ per clone.
 | `notes/` | you, private | Gitignored facts, preferences and per-job notes |
 | `resume.tex`, `custom-commands.tex` | template | Page layout and macros |
 | `Makefile`, `scripts/`, `.githooks/` | template | Build, gallery, classifier, hook |
-| `notes.example/`, `docs/`, `AGENTS.md` | template | Starter notes and instructions |
+| `notes.example/`, `docs/`, `AGENTS.md`, `CHANGELOG.md` | template | Starter notes and instructions |
 
 ## Commands
 
@@ -188,9 +188,15 @@ Your content lives in files the template only ships as examples, and
 
 ```
 git remote add template https://github.com/<owner>/resume-template.git
-git fetch template
-git merge template/main
+git fetch template --tags
+git merge v1.0.0        # or a later version; template/main for the newest
 ```
+
+Each release is a tag (`v1.0.0`, `v1.1.0`, ...). [CHANGELOG.md](../CHANGELOG.md)
+says what each one changed, and a major version (v2.0.0) lists anything you
+have to change in your own files. Merging a tag is safer than merging `main`,
+which can hold changes that aren't released yet. To see which version your
+fork is on: `git describe --tags --abbrev=0`.
 
 Where both you and the template changed one of your files, your version is
 kept. Template-owned files (Makefile, scripts, hook, layout, docs) update.
@@ -212,6 +218,10 @@ The same applies to any example file you deleted from `src/`.
 example files in `src/` or `variants/`, or `toggles.tex`. Forks have already
 replaced them, so a change there can only cause conflicts, and a new example
 variant would appear in every fork's build. Put new examples in `docs/`.
+
+To release a version: add its entry to `CHANGELOG.md`, merge to `main`, tag
+that commit (`git tag -a v1.1.0 -m v1.1.0 && git push origin v1.1.0`), and
+publish a GitHub release from the tag with the changelog entry as its notes.
 
 ### Moving an existing LaTeX resume onto the template
 
