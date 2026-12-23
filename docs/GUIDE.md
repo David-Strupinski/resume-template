@@ -1,5 +1,22 @@
 # Guide
 
+## Your first 15 minutes
+
+1. `make setup` (or `make notes` if you'll let GitHub build instead of
+   installing LaTeX). Run `make` once to check that the build works.
+2. `src/heading.tex`: your name and links. `src/education.tex`: your school.
+3. `src/experience.tex`: replace Acme Corp and its bullets. Start with only
+   the default text, the last branch of each `\iftoggle` block. The comment at
+   the top of the file shows the pattern.
+4. Remove the example variants you won't use (`make remove-variant NAME=data`),
+   then delete their branches in `src/` and run it again.
+5. `src/projects.tex` and `src/skills.tex`, then `make`. Open
+   `output/resume.pdf` and fix anything that runs past one page.
+6. Put the facts behind your bullets in `notes/facts.md`, and commit.
+
+Add variants later, once you know which kinds of roles you apply for:
+`make new-variant NAME=backend LABEL='Backend'`.
+
 ## Requirements
 
 - A TeX distribution with `latexmk` and the packages listed below.
@@ -152,8 +169,10 @@ make it a variant.
 After `make setup`, every commit that touches `.tex` files, the Makefile or
 `scripts/` rebuilds the resume and all variants, regenerates the README
 gallery, removes outputs of deleted variants, and adds it all to the commit.
-It refuses to commit if the working tree has unstaged source changes, if a
-variant file is untracked, or if any build fails or runs past one page.
+Only the gallery part of `README.md` is staged, so README edits you haven't
+staged stay out of the commit. It refuses to commit if `.tex` files, the
+Makefile or `scripts/` have unstaged changes, if a variant file is untracked,
+or if any build fails or runs past one page.
 
 ## Getting template updates into your fork
 

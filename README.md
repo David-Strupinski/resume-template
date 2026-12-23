@@ -21,8 +21,10 @@ sources. It comes with:
 2. Run `make setup`. It turns on the hook and merge rules and creates `notes/`.
    No local LaTeX? Run `make notes` instead and let GitHub build the PDFs
    (see [Building without LaTeX](docs/GUIDE.md#building-without-latex)).
-3. Replace the placeholders in `src/` (start with `src/heading.tex`) and
-   remove the example variants you don't want: `make remove-variant NAME=data`.
+3. Replace the placeholders in `src/` (the guide's
+   [first 15 minutes](docs/GUIDE.md#your-first-15-minutes) walks through it)
+   and remove the example variants you don't want:
+   `make remove-variant NAME=data`.
 4. Write what you've done in `notes/facts.md` and your rules in
    `notes/preferences.md`. Both stay private.
 5. Commit. Every variant is rebuilt and checked against the one-page limit.
