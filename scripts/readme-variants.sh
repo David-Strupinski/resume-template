@@ -18,8 +18,11 @@ grep -qF "$start" "$readme" && grep -qF "$end" "$readme" || {
     exit 1
 }
 
-# Read "% <key>: value" from a variant file's header.
-field() { sed -n "s/^% $2: *//p" "$1" | head -n 1; }
+# Read "% <key>: value" from a variant file's header, escaped for HTML.
+field() {
+    sed -n "s/^% $2: *//p" "$1" | head -n 1 |
+        sed 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g; s/"/\&quot;/g'
+}
 
 gallery=$(mktemp)
 trap 'rm -f "$gallery" "$gallery.new"' EXIT

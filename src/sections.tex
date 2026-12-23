@@ -2,6 +2,11 @@
 % Section order. Add, remove or reorder sections here.
 % Hide a section in some variants with \iftoggle or \ifboolexpr, e.g.
 %   \iftoggle{frontend}{}{\input{src/projects}}
+%
+% The job classifier picks the default resume only when no variant matches.
+% To let it compete with the variants, add a keywords header line here, in
+% the same form as in variants/*.tex (keep it specific, not "software"):
+%   % Keywords: full stack, generalist, early-stage startup
 %-------------------------
 \input{src/heading}
 \input{src/education}
