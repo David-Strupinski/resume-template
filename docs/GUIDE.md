@@ -21,7 +21,7 @@
 | `notes/` | you, private | Gitignored facts, preferences and per-job notes |
 | `resume.tex`, `custom-commands.tex` | template | Page layout and macros |
 | `Makefile`, `scripts/`, `.githooks/` | template | Build, gallery, classifier, hook |
-| `notes.example/`, `docs/`, `CLAUDE.md` | template | Starter notes and instructions |
+| `notes.example/`, `docs/`, `AGENTS.md` | template | Starter notes and instructions |
 
 ## Commands
 
@@ -80,8 +80,13 @@ that's the whole model.
 With `--save <slug>` it also writes `notes/jobs/<slug>/posting.md` and starts
 `notes/jobs/<slug>/notes.md` from `notes.example/jobs/_example/notes.md`.
 
-With an AI assistant, just paste the posting: `CLAUDE.md` tells it to run the
+With an AI coding agent, just paste the posting: `AGENTS.md` tells it to run the
 classifier, read the posting, pick a variant, list gaps, and save notes.
+
+Claude Code (2.1.277 and later), Codex and other agents read `AGENTS.md`
+on their own. Claude Code skips it when a `CLAUDE.md` or `CLAUDE.local.md`
+exists in the repo or a parent folder; if you keep one of those, add the line
+`@AGENTS.md` to it so both load.
 
 ## Private notes
 

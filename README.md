@@ -57,5 +57,5 @@ a job posting classifier, and private gitignored notes.
 5. Rewrite this README however you like; keep the two `variants` markers if
    you want the gallery.
 
-Paste a job posting into `make classify` (or into Claude Code, which follows
-`CLAUDE.md`) to find the best-fit variant. Full details: [docs/GUIDE.md](docs/GUIDE.md).
+Paste a job posting into `make classify`, or into an AI coding agent such as
+Claude Code or Codex, which follows `AGENTS.md`, to find the best-fit variant. Full details: [docs/GUIDE.md](docs/GUIDE.md).
