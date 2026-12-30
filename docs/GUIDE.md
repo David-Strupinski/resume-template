@@ -14,6 +14,9 @@
    `output/resume.pdf` and fix anything that runs past one page.
 6. Put the facts behind your bullets in `notes/facts.md`, and commit.
 
+With an AI coding agent, you can skip writing bullets from scratch: do steps
+1, 2 and 4, then ask it to interview you. See [Story interview](#story-interview).
+
 Add variants later, once you know which kinds of roles you apply for:
 `make new-variant NAME=backend LABEL='Backend'`.
 
@@ -22,6 +25,8 @@ Add variants later, once you know which kinds of roles you apply for:
 - A TeX distribution with `latexmk` and the packages listed below.
 - Ghostscript (`gs`) for the PNG previews.
 - Python 3 for the job classifier (standard library only).
+- For the [story interview](#story-interview) only: an AI coding agent, and
+  Node.js to install the `grilling` skill.
 
 Or install nothing and let GitHub build it: see
 [Building without LaTeX](#building-without-latex).
@@ -73,7 +78,7 @@ per clone.
 | `variants/<name>.tex` | you | Turns on a variant's toggles; header names it and lists classifier keywords |
 | `README.md` | you | Your landing page; `make` rewrites the gallery between the markers |
 | `output/` | built | `resume.pdf/.png` and `<variant>.pdf/.png`, committed by the hook |
-| `notes/` | you, private | Gitignored facts, preferences and per-job notes |
+| `notes/` | you, private | Gitignored stories, facts, preferences and per-job notes |
 | `resume.tex`, `custom-commands.tex` | template | Page layout and macros |
 | `Makefile`, `scripts/`, `.githooks/` | template | Build, gallery, classifier, hook |
 | `notes.example/`, `docs/`, `AGENTS.md`, `CHANGELOG.md` | template | Starter notes and instructions |
@@ -163,13 +168,41 @@ on their own. Claude Code skips it when a `CLAUDE.md` or `CLAUDE.local.md`
 exists in the repo or a parent folder; if you keep one of those, add the line
 `@AGENTS.md` to it so both load.
 
+## Story interview
+
+If you don't know what to put on your resume, have an AI coding agent draw it
+out of you. It needs Matt Pocock's
+[`grilling` skill](https://github.com/mattpocock/skills) (MIT licensed), so
+install that once:
+
+```
+npx skills@latest add mattpocock/skills --skill grilling -g
+```
+
+`-g` installs it for your user account, which keeps it out of your resume
+repo. If you already have the `mattpocock-skills` plugin, skip this. Restart
+your agent, open it in this repo, and say "interview me for my resume".
+
+1. **Stories.** It goes job by job, asking what you built, what broke and what
+   you're proud of, and saves your answers in `notes/stories.md`.
+2. **Grilling.** It presses each story for your own role versus the team's,
+   scale, before and after numbers, where each number comes from, tools, and
+   what you can't claim. It won't suggest numbers for you to agree to, and
+   "I don't know" is a fine answer.
+3. **Bullets.** Facts you confirm go in `notes/facts.md`. It drafts bullets
+   only from those and shows you each one before editing `src/`.
+
+You can stop and pick it up later. It helps to have old reviews, pull requests
+or dashboards at hand. `notes/stories.md` stays private, and it doubles as prep
+for behavioral interviews.
+
 ## Private notes
 
 `notes/` is gitignored, and the pre-commit hook refuses to commit it even if
-forced. It holds `facts.md` (what you've confirmed is true), `preferences.md`
-(your rules), and `jobs/<slug>/` for each application. New variants and
-tweaks come from these: when several jobs' notes ask for the same change,
-make it a variant.
+forced. It holds `stories.md` (your work in your own words), `facts.md` (what
+you've confirmed is true), `preferences.md` (your rules), and `jobs/<slug>/`
+for each application. New variants and tweaks come from these: when several
+jobs' notes ask for the same change, make it a variant.
 
 ## The pre-commit hook
 

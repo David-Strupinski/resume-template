@@ -11,8 +11,11 @@ sources. It comes with:
   gallery to each commit. No LaTeX? A GitHub Actions workflow builds it for you.
 - **A job posting classifier.** `make classify JOB=posting.txt` names the
   best-fit variant from keywords in each variant's header.
-- **Private notes.** A gitignored `notes/` folder for verified facts,
-  preferences and per-job tailoring notes, plus `AGENTS.md` so Claude Code,
+- **A story interview.** An AI coding agent asks about your work, presses for
+  the details, and drafts bullets only from facts you confirm. It needs the
+  [`grilling` skill](https://github.com/mattpocock/skills).
+- **Private notes.** A gitignored `notes/` folder for stories, verified
+  facts, preferences and per-job tailoring notes, plus `AGENTS.md` so Claude Code,
   Codex and other agents follow the same rules.
 
 ## Quick start
@@ -26,7 +29,8 @@ sources. It comes with:
    and remove the example variants you don't want:
    `make remove-variant NAME=data`.
 4. Write what you've done in `notes/facts.md` and your rules in
-   `notes/preferences.md`. Both stay private.
+   `notes/preferences.md`. Both stay private. Not sure what to write? An AI
+   coding agent can [interview you](docs/GUIDE.md#story-interview) for it.
 5. Commit. Every variant is rebuilt and checked against the one-page limit.
 
 Paste a job posting into `make classify`, or into an AI coding agent, to find
