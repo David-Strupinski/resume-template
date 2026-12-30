@@ -10,6 +10,19 @@ Versions of the template follow [semantic versioning](https://semver.org/):
 Each version is a git tag and a GitHub release. To update your fork to one,
 see "Getting template updates into your fork" in [docs/GUIDE.md](docs/GUIDE.md).
 
+## v1.1.0 (2026-12-30)
+
+- Story interview: ask your AI agent to "interview me for my resume" and it
+  collects your stories job by job, grills you for the details, saves the facts
+  you confirm, and drafts bullets only from those. See "Story interview" in
+  [docs/GUIDE.md](docs/GUIDE.md).
+- The interview needs Matt Pocock's `grilling` skill:
+  `npx skills@latest add mattpocock/skills --skill grilling -g`.
+  Nothing else in the template depends on it.
+- New private `notes/stories.md`. If you already have a `notes/` folder, the
+  agent creates the file on the first interview, or copy it from
+  `notes.example/`.
+
 ## v1.0.0 (2026-12-23)
 
 First release.

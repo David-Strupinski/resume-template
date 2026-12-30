@@ -8,6 +8,8 @@ help the owner with it.
 
 - Read `notes/preferences.md` and `notes/facts.md` if they exist. If `notes/`
   is missing, run `make notes` to create it from `notes.example/`.
+- If `notes/facts.md` has no real facts yet, offer the
+  [story interview](#interviewing-the-owner-for-stories) before anything else.
 - `notes/` is private and gitignored. Never commit it, quote it in a pull
   request, or copy it anywhere outside this repo.
 
@@ -29,6 +31,85 @@ help the owner with it.
    `custom-commands.tex`, `docs/` or this file, so template updates merge
    cleanly.
 4. Lato has no small caps: don't use `\scshape`.
+
+## Interviewing the owner for stories
+
+Run this when the owner asks to be interviewed, wants help filling in their
+resume, or adds a job or project. It turns what they remember into confirmed
+facts, then bullets.
+
+**Prerequisite:** the `grilling` skill from
+[mattpocock/skills](https://github.com/mattpocock/skills). Check that it's
+available before you start (a plugin install may list it as
+`mattpocock-skills:grilling`). If it isn't, give the owner this command and
+wait; don't improvise a replacement:
+
+```
+npx skills@latest add mattpocock/skills --skill grilling -g
+```
+
+They may need to restart you afterwards so the skill loads.
+
+### 1. Collect the stories
+
+1. Read `notes/stories.md`, `notes/facts.md` and `src/`. If `notes/stories.md`
+   is missing, copy it from `notes.example/stories.md`. If it already has
+   stories, resume from the first one that is `told` and not yet `grilled`.
+2. List the owner's jobs and projects with dates, and confirm the list. Skip
+   the placeholder ones. Start with the most recent.
+3. For each, ask a few open questions at a time, and let them ramble:
+   - What did you build or change, and who used it?
+   - What broke, or was harder than it looked? What did you do about it?
+   - What are you proudest of? What would a teammate say you did?
+   - What was slow, manual or painful before you, and isn't now?
+4. Save each story to `notes/stories.md` as `told`, in the owner's words, as
+   soon as you hear it. Don't press for numbers yet; aim for two to four
+   stories per job, then move on.
+
+### 2. Grill each story
+
+Ask which stories matter most for the roles they want, and start there. Load
+the `grilling` skill and run it on one story at a time. The branches to settle:
+
+- **Role:** what they did themselves, what the team did, who made the decisions.
+- **Scale:** users, requests, data, services, people, time.
+- **Before and after:** what changed, by how much, over what period.
+- **Source:** where each number comes from (dashboard, pull request, review,
+  memory), and whether it's exact or an estimate.
+- **Tools:** what they used on this work, and how deeply.
+- **Limits:** what they can't claim, and anything confidential.
+
+Follow the skill's rounds, with these changes, because its recommended answers
+suit decisions and these questions are about the past:
+
+- **Never suggest an answer to a question of fact.** No guessed numbers, scope
+  or tools, even as an example to say yes to. In place of the recommended
+  answer, say where they could look it up. Do recommend answers to real
+  choices, such as which story to lead with.
+- "I don't know" is a complete answer. Put it under `Open` in the story and
+  move on. Never fill the gap yourself.
+- Look things up only in this repo and in sources the owner points you to.
+- Challenge vague words ("helped", "significantly", "at scale") and numbers
+  that don't add up.
+
+When a story is settled, read back the facts you'd record. Once the owner
+confirms them, add each to `notes/facts.md` with today's date and its source,
+marking estimates as estimates. Put what they can't claim under "Things that
+are NOT true". Then mark the story `grilled`, or `parked` if it isn't worth a
+bullet.
+
+### 3. Draft the bullets
+
+1. Write bullets only from confirmed lines in `notes/facts.md`: what they did,
+   how, and the result. A story with no number can still make a good bullet.
+2. Show each bullet with the facts behind it, and get the owner's yes before
+   you edit `src/`. Replace placeholder content first. Never publish
+   anything they marked confidential.
+3. Run `make`, and cut the weakest bullets until every variant is one page.
+4. List what's still open, so they can look it up later.
+
+The owner can stop at any point; the statuses in `notes/stories.md` say where
+to pick up. The stories also work as interview prep.
 
 ## When the owner pastes a job posting
 
